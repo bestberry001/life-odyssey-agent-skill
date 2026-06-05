@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LifeOdysseyFinalReport",
+  "type": "object",
+  "required": ["cover", "core_insight_article", "life_summary", "asset_libraries", "odyssey_paths", "thirty_day_action_plan", "future_letter"],
+  "properties": {
+    "cover": {
+      "type": "object",
+      "required": ["title", "generated_at", "age_stage", "core_insight"],
+      "properties": {
+        "title": { "type": "string" },
+        "generated_at": { "type": "string" },
+        "age_stage": { "type": "string", "enum": ["early-career", "crossroads", "rebuild"] },
+        "core_insight": { "type": "string" }
+      }
+    },
+    "core_insight_article": { "type": "object" },
+    "life_summary": { "type": "object" },
+    "asset_libraries": { "type": "object" },
+    "odyssey_paths": { "type": "object" },
+    "thirty_day_action_plan": { "type": "object" },
+    "future_letter": { "type": "string" },
+    "missing_information_summary": { "type": "array", "items": { "type": "string" } }
+  }
+}

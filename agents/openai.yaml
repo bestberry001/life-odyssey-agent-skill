@@ -1,0 +1,4 @@
+interface:
+  display_name: "人生推演 Agent Skill"
+  short_description: "把人生材料整理成资产库、三路径推演和克制有洞察的报告。"
+  default_prompt: "使用人生推演 Agent Skill，根据用户材料生成结构化人生推演报告。"

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OdysseyPaths",
+  "type": "object",
+  "required": ["paths", "cross_path_insight"],
+  "properties": {
+    "paths": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["plan", "name", "description", "scores", "seven_day_validation_action"],
+        "properties": {
+          "plan": { "type": "string", "enum": ["Plan A", "Plan B", "Plan C"] },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "status": { "type": "string", "enum": ["sufficient", "partial", "missing"] },
+          "evidence": { "type": "array", "items": { "type": "string" } },
+          "three_to_five_year_timeline": { "type": "array" },
+          "opportunities": { "type": "array", "items": { "type": "string" } },
+          "risks": { "type": "array", "items": { "type": "string" } },
+          "missing_capabilities": { "type": "array", "items": { "type": "string" } },
+          "scores": {
+            "type": "object",
+            "required": ["resources", "likeability", "confidence", "coherence"],
+            "properties": {
+              "resources": { "type": "number", "minimum": 1, "maximum": 10 },
+              "likeability": { "type": "number", "minimum": 1, "maximum": 10 },
+              "confidence": { "type": "number", "minimum": 1, "maximum": 10 },
+              "coherence": { "type": "number", "minimum": 1, "maximum": 10 }
+            }
+          },
+          "continue_signal": { "type": "string" },
+          "pause_signal": { "type": "string" },
+          "stop_signal": { "type": "string" }
+        }
+      }
+    },
+    "cross_path_insight": { "type": "object" }
+  }
+}
